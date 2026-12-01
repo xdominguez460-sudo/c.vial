@@ -1,0 +1,158 @@
+/* Estilos generales */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8f9fa;
+}
+
+/* Tarjetas */
+.card {
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(94, 244, 75, 0.08);
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+/* Botones */
+.btn {
+  border-radius: 8px;
+  font-weight: 500;
+  transition: opacity 0.2s ease;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+/* Formularios */
+.form-control, .form-select {
+  border-radius: 8px;
+  border: 1px solid #ced4da;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #d76f00;
+  box-shadow: 0 0 0 0.25rem rgba(215, 111, 0, 0.15);
+}
+
+/* Tablas */
+.table {
+  margin-bottom: 0;
+}
+
+/* Espaciado del footer */
+footer {
+  margin-top: 60px !important;
+}
+
+ /* Fondo general */
+body{
+    background: #c09b7a;
+}
+
+/* Título principal */
+.hero-title{
+    font-size: 4rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 3px 3px 15px rgba(0,0,0,.6);
+    animation: fadeUp 1s ease;
+}
+
+.hero-title span{
+    color: #d76f00;
+    text-shadow:
+    0 0 15px rgba(215,111,0,.8),
+    0 0 25px rgba(215,111,0,.5);
+}
+
+/* Subtítulo */
+.hero-subtitle{
+    font-size: 1.3rem;
+    max-width: 700px;
+    margin: auto;
+    text-shadow: 2px 2px 8px rgba(0,0,0,.5);
+}
+
+/* Hero mejorado */
+.hero-section{
+    min-height: 550px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,.25);
+    transition: 0.4s;
+}
+
+.hero-section:hover{
+    transform: translateY(-5px);
+}
+
+/* Tarjetas */
+.card{
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.08);
+    transition: .3s;
+}
+
+.card:hover{
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0,0,0,.15);
+}
+
+/* Cuadros informativos */
+.bg-light{
+    border-radius: 15px;
+    transition: .3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,.05);
+}
+
+.bg-light:hover{
+    transform: scale(1.05);
+}
+
+/* Botones */
+.btn{
+    border-radius: 30px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.btn:hover{
+    transform: scale(1.05);
+}
+
+/* Navbar */
+.navbar{
+    box-shadow: 0 5px 20px rgba(0,0,0,.15);
+}
+
+.navbar-brand{
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* Animación */
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform: translateY(25px);
+    }
+    to{
+        opacity:1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .hero-title{
+        font-size: 2.5rem;
+    }
+}
+

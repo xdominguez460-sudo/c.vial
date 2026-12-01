@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuestionario de Seguridad Vial - CECyTO VIAL</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #2c2c2c;">
+    <div class="container">
+      <a class="navbar-brand" href="inicio.html">CECyTO VIAL</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="inicio.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="reglamento.html">Reglamento Vial</a></li>
+          <li class="nav-item"><a class="nav-link active" href="cuestionario.html">Cuestionario</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html">Cerrar Sesión</a></li>
+           <li class="nav-item"><a class="nav-link" href="concientizacion.html">Concientización</a></li>
+          <li class="nav-item"><a class="nav-link" href="estadisticas.html">Estadisticas</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-5">
+    <h2 class="text-center mb-4">Cuestionario de Seguridad Vial</h2>
+    <p class="text-center text-muted mb-5">Responde las preguntas y descubre cuánto sabes sobre el Reglamento de Tránsito.</p>
+
+    <form id="formCuestionario">
+      <!-- Pregunta 1 -->
+      <div class="card mb-4">
+        <div class="card-body">
+          <h5 class="mb-3">1. ¿Cuál es la velocidad máxima en zona urbana?</h5>
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="radio" name="p1" value="a" id="p1a">
+            <label class="form-check-label" for="p1a">40 km/h</label>
+          </div>
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="radio" name="p1" value="b" id="p1b">
+            <label class="form-check-label" for="p1b">60 km/h</label>
+          </div>
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="radio" name="p1" value="c" id="p1c">
+            <label class="form-check-label" for="p1c">80 km/h</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pregunta 2 -->
+      <div class="card mb-4">
+        <div class="card-body">
+          <h5 class="mb-3">2. ¿Qué debes hacer al llegar a un cruce peatonal?</h5>
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="radio" name="p2" value="a" id="p2a">
+            <label class="form-check-label" for="p2a">Acelerar para pasar rápido</label>
+          </div>
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="radio" name="p2" value="b" id="p2b">
+            <label class="form-check-label" for="p2b">Ceder el paso a los peatones</label>
+          </div>
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="radio" name="p2" value="c" id="p2c">
+            <label class="form-check-label" for="p2c">Tocar el claxon</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pregunta 3 -->
+      <div class="card mb-4">
+        <div class="card-body">
+          <h5 class="mb-3">3. ¿Está permitido usar el celular mientras conduces?</h5>
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="radio" name="p3" value="a" id="p3a">
+            <label class="form-check-label" for="p3a">Sí, siempre</label>
+          </div>
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="radio" name="p3" value="b" id="p3b">
+            <label class="form-check-label" for="p3b">Solo si es con auriculares</label>
+          </div>
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="radio" name="p3" value="c" id="p3c">
+            <label class="form-check-label" for="p3c">No, está prohibido</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pregunta 4 -->
+      <div class="card mb-4">
+        <div class="card-body">
+          <h5 class="mb-3">4. ¿Quién debe usar cinturón de seguridad?</h5>
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="radio" name="p4" value="a" id="p4a">
+            <label class="form-check-label" for="p4a">Solo el conductor</label>
+          </div>
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="radio" name="p4" value="b" id="p4b">
+            <label class="form-check-label" for="p4b">Todos los ocupantes del vehículo</label>
+          </div>
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="radio" name="p4" value="c" id="p4c">
+            <label class="form-check-label" for="p4c">Solo en asientos delanteros</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pregunta 5 -->
+      <div class="card mb-4">
+        <div class="card-body">
+          <h5 class="mb-3">5. ¿Qué significa una línea amarilla en el borde de la calle?</h5>
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="radio" name="p5" value="a" id="p5a">
+            <label class="form-check-label" for="p5a">Estacionamiento permitido</label>
+          </div>
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="radio" name="p5" value="b" id="p5b">
+            <label class="form-check-label" for="p5b">Prohibido estacionarse</label>
+          </div>
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="radio" name="p5" value="c" id="p5c">
+            <label class="form-check-label" for="p5c">Zona de carga y descarga</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <button type="submit" class="btn text-white px-5 py-2" style="background-color: #1e7b54;">Enviar Respuestas</button>
+      </div>
+    </form>
+
+    <!-- Resultado -->
+    <div id="resultado" class="mt-5 text-center" style="display: none;">
+      <h4>¡Gracias por completar el cuestionario!</h4>
+      <p id="mensajeResultado" class="lead"></p>
+      <a href="inicio.html" class="btn text-white mt-3" style="background-color: #d76f00;">Volver al Inicio</a>
+    </div>
+  </div>
+
+  <footer class="text-center text-white py-4 mt-5" style="background-color: #2c2c2c;">
+    <p class="mb-1">CECyTO VIAL — Cultura de Seguridad Vial</p>
+    <p class="small mb-0">Villa Victoria, Estado de México | © 2026</p>
+  </footer>
+
+  <!-- Conectar con Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    document.getElementById('formCuestionario').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      console.log('📝 Enviando cuestionario...');
+
+      const respuestas = { p1: 'b', p2: 'b', p3: 'c', p4: 'b', p5: 'b' };
+      let puntos = 0;
+      const total = 5;
+      const respuestasUsuario = {};
+
+      for (let p in respuestas) {
+        const seleccion = document.querySelector(`input[name="${p}"]:checked`);
+        respuestasUsuario[p] = seleccion ? seleccion.value : null;
+        if (seleccion && seleccion.value === respuestas[p]) puntos++;
+      }
+
+      const calificacion = (puntos / total) * 10;
+      console.log('📊 Calificación obtenida:', calificacion);
+
+      document.getElementById('formCuestionario').style.display = 'none';
+      document.getElementById('resultado').style.display = 'block';
+
+      const mensaje = document.getElementById('mensajeResultado');
+      if (puntos === total) {
+        mensaje.textContent = `✅ ¡Perfecto! Obtuviste ${puntos} de ${total} respuestas correctas.`;
+      } else if (puntos >= 3) {
+        mensaje.textContent = `🎉 ¡Bien hecho! Obtuviste ${puntos} de ${total} respuestas correctas. ¡Sigue así!`;
+      } else {
+        mensaje.textContent = `📖 Obtuviste ${puntos} de ${total} respuestas correctas. Revisa el reglamento y vuelve a intentarlo.`;
+      }
+
+      await guardarResultadoEnSupabase(calificacion, respuestasUsuario);
+    });
+
+    async function guardarResultadoEnSupabase(calificacion, respuestas) {
+      console.log('💾 Intentando guardar...');
+      
+      const usuarioActual = JSON.parse(localStorage.getItem('usuarioActual'));
+      if (!usuarioActual) {
+        alert('❌ No has iniciado sesión');
+        return;
+      }
+      console.log('👤 Usuario actual:', usuarioActual);
+
+      if (!supabaseClient) {
+        alert('❌ Error: Supabase no conectado — revisa tu config.js');
+        return;
+      }
+
+      try {
+        // Buscar el usuario por correo
+        const { data: usuario, error: usuarioError } = await supabaseClient
+          .from('usuarios')
+          .select('id')
+          .eq('correo', usuarioActual.correo)
+          .single();
+
+        if (usuarioError) {
+          console.error('❌ Error al buscar usuario:', usuarioError);
+          alert('❌ No se encontró tu usuario: ' + usuarioError.message);
+          return;
+        }
+        console.log('🆔 ID del usuario:', usuario.id);
+
+        // Insertar resultado — SIN corchetes [] es más confiable
+        const { error: insertError } = await supabaseClient
+          .from('resultados_cuestionario')
+          .insert({
+            usuario_id: usuario.id,
+            calificacion: calificacion,
+            respuestas: respuestas
+          });
+
+        if (insertError) {
+          console.error('❌ Error al guardar:', insertError);
+          alert('❌ No se pudo guardar: ' + insertError.message);
+        } else {
+          console.log('✅ ¡Resultado guardado exitosamente!');
+          alert('🎉 ¡Excelente! Tu resultado se guardó correctamente. Revísalo en el Panel de Administración.');
+        }
+      } catch (err) {
+        console.error('❌ Error inesperado:', err);
+        alert('❌ Ocurrió un error: ' + err.message);
+      }
+    }
+  </script>
+</body>
+</html>

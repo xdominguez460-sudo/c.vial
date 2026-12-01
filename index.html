@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión - CECyTO VIAL</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-light">
+
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-5">
+        <div class="card shadow">
+          <div class="card-header text-center text-white" style="background-color: #d76f00;">
+            <h4> CECyTO VIAL</h4>
+            <p class="mb-0">Inicia sesión para continuar</p>
+          </div>
+          <div class="card-body p-4">
+            <form id="formLogin">
+              <div class="mb-3">
+                <label class="form-label"><strong>Correo Electrónico</strong></label>
+                <input type="email" id="correo" class="form-control" placeholder="tu@email.com" required>
+              </div>
+              <div class="mb-4">
+                <label class="form-label"><strong>Contraseña</strong></label>
+                <input type="password" id="contrasena" class="form-control" placeholder="Mínimo 6 caracteres" required>
+              </div>
+              <button type="submit" class="btn w-100 text-white" style="background-color: #d76f00;">Iniciar Sesión</button>
+            </form>
+            <div class="text-center mt-4">
+              <p>¿No tienes cuenta? <a href="registro.html" style="color: #1e7b54;">Crear una cuenta</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    document.getElementById('formLogin').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const correo = document.getElementById('correo').value;
+      const contrasena = document.getElementById('contrasena').value;
+
+      try {
+        const { data: usuarios, error } = await supabaseClient
+          .from('usuarios')
+          .select('*, roles(nombre)')
+          .eq('correo', correo)
+          .eq('contrasena', contrasena)
+          .single();
+
+        if (error) throw error;
+
+        const usuario = {
+          nombre: usuarios.nombre_completo,
+          correo: usuarios.correo,
+          rol: usuarios.roles.nombre
+        };
+
+        localStorage.setItem('usuarioActual', JSON.stringify(usuario));
+        
+        if (usuario.rol === 'administrador') {
+          window.location.href = 'administrador.html';
+        } else {
+          window.location.href = 'inicio.html';
+        }
+      } catch (err) {
+        alert('❌ Correo o contraseña incorrectos');
+        console.error(err);
+      }
+    });
+  </script>
+</body>
+</html>

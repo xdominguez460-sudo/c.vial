@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Administración - CECyTO VIAL</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-light">
+
+  <!-- Barra de Navegación -->
+  <nav class="navbar navbar-expand-lg navbar-dark mb-4" style="background-color: #d76f00;">
+    <div class="container">
+      <a class="navbar-brand" href="#">🚦 CECyTO VIAL — Administración</a>
+      <div>
+        <span class="text-white me-3" id="nombreAdmin"></span>
+        <button class="btn btn-light btn-sm" onclick="cerrarSesion()">Cerrar Sesión</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Sección: Gestión de Usuarios -->
+    <div class="card shadow">
+      <div class="card-header text-white" style="background-color: #1e7b54;">
+        <h5 class="mb-0"> Usuarios Registrados</h5>
+      </div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-striped table-hover">
+            <thead>
+              <tr>
+                <th>Nombre Completo</th>
+                <th>Correo</th>
+                <th>Rol</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tablaUsuarios">
+              <tr>
+                <td colspan="4" class="text-center">Cargando...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal para Editar Usuario -->
+  <div class="modal fade" id="modalEditar" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header text-white" style="background-color: #1e7b54;">
+          <h5 class="modal-title">✏️ Modificar Usuario</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="edit-id">
+          <div class="mb-3">
+            <label class="form-label"><strong>Nombre Completo</strong></label>
+            <input type="text" id="edit-nombre" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label"><strong>Correo Electrónico</strong></label>
+            <input type="email" id="edit-correo" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label"><strong>Rol</strong></label>
+            <select id="edit-rol" class="form-select">
+              <option value="1">Ciudadano</option>
+              <option value="2">Administrador</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn text-white" style="background-color: #1e7b54;" onclick="guardarEdicion()">Guardar Cambios</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    let usuarioActual = JSON.parse(localStorage.getItem('usuarioActual'));
+    let modalEditar = new bootstrap.Modal(document.getElementById('modalEditar'));
+
+    // Verificar sesión
+    if (!usuarioActual || usuarioActual.rol !== 'administrador') {
+      alert('❌ No tienes permiso para acceder a esta página');
+      window.location.href = 'index.html';
+    } else {
+      document.getElementById('nombreAdmin').textContent = '👤 ' + usuarioActual.nombre;
+      cargarUsuarios();
+    }
+
+    // Cargar lista de usuarios
+    async function cargarUsuarios() {
+      try {
+        const { data: usuarios, error } = await supabaseClient
+          .from('usuarios')
+          .select('*, roles(nombre)')
+          .order('nombre_completo', { ascending: true });
+
+        if (error) throw error;
+
+        const tbody = document.getElementById('tablaUsuarios');
+        
+        if (!usuarios || usuarios.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="4" class="text-center">No hay usuarios registrados</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = usuarios.map(u => {
+          const rolId = u.roles?.nombre === 'Administrador' ? 2 : 1;
+          return `
+          <tr>
+            <td>${u.nombre_completo}</td>
+            <td>${u.correo}</td>
+            <td>${u.roles?.nombre || 'Ciudadano'}</td>
+            <td>
+              <button class="btn btn-sm text-white me-1" style="background-color: #1e7b54;" 
+                onclick='abrirEditar("${u.id}", "${u.nombre_completo}", "${u.correo}", ${rolId})'>✏️ Modificar</button>
+              <button class="btn btn-sm btn-danger" 
+                onclick='eliminarUsuario("${u.id}", "${u.nombre_completo}")'>🗑️ Eliminar</button>
+            </td>
+          </tr>
+        `}).join('');
+      } catch (err) {
+        console.error('❌ Error al cargar usuarios:', err);
+        document.getElementById('tablaUsuarios').innerHTML = 
+          '<tr><td colspan="4" class="text-center text-danger">Error al cargar datos: ' + err.message + '</td></tr>';
+      }
+    }
+
+    // Abrir modal para editar
+    function abrirEditar(id, nombre, correo, rolId) {
+      document.getElementById('edit-id').value = id;
+      document.getElementById('edit-nombre').value = nombre;
+      document.getElementById('edit-correo').value = correo;
+      document.getElementById('edit-rol').value = rolId;
+      modalEditar.show();
+    }
+
+    // Guardar cambios de edición
+    async function guardarEdicion() {
+      const id = document.getElementById('edit-id').value;
+      const nombre_completo = document.getElementById('edit-nombre').value;
+      const correo = document.getElementById('edit-correo').value;
+      const rol_id = parseInt(document.getElementById('edit-rol').value);
+
+      if (!nombre_completo || !correo) {
+        alert('⚠️ Completa todos los campos');
+        return;
+      }
+
+      try {
+        const { error } = await supabaseClient
+          .from('usuarios')
+          .update({ nombre_completo, correo, rol_id })
+          .eq('id', id);
+
+        if (error) throw error;
+
+        alert('✅ Usuario actualizado con éxito');
+        modalEditar.hide();
+        cargarUsuarios();
+      } catch (err) {
+        alert('❌ Error: ' + err.message);
+        console.error(err);
+      }
+    }
+
+    // Eliminar usuario
+    async function eliminarUsuario(id, nombre) {
+      if (!confirm(`⚠️ ¿Estás seguro de eliminar a "${nombre}"?\nEsta acción no se puede deshacer.`)) {
+        return;
+      }
+
+      try {
+        const { error } = await supabaseClient
+          .from('usuarios')
+          .delete()
+          .eq('id', String(id));
+
+        if (error) throw error;
+
+        alert('✅ Usuario eliminado con éxito');
+        cargarUsuarios();
+      } catch (err) {
+        alert('❌ Error al eliminar: ' + err.message);
+        console.error(err);
+      }
+    }
+
+    // Cerrar sesión
+    function cerrarSesion() {
+      localStorage.removeItem('usuarioActual');
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>

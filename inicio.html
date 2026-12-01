@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio - CECyTO VIAL</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #2c2c2c;">
+    <div class="container">
+      <a class="navbar-brand" href="inicio.html"> CECyTO VIAL</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="inicio.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="reglamento.html">Reglamento Vial</a></li>
+          <li class="nav-item"><a class="nav-link" href="cuestionario.html">Cuestionario</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" id="btnCerrar">Cerrar Sesión</a></li>
+        <li class="nav-item"><a class="nav-link" href="concientizacion.html">Concientización</a></li>
+          <li class="nav-item"><a class="nav-link" href="estadisticas.html">Estadisticas</a></li>
+
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-4">
+    <div class="hero-section text-center text-white py-5 mb-5" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('Plantel-villa-victoria.jpg'); background-size: cover; background-position: center; border-radius: 12px;">
+     
+      <h1 class="display-4">Bienvenido a CECyTO VIAL</h1>
+      <p class="lead">Promoviendo una cultura de conducción responsable y segura en Villa Victoria</p>
+      <div class="mt-4">
+        <a href="reglamento.html" class="btn btn-light me-2">Consultar Reglamento</a>
+        <a href="cuestionario.html" class="btn text-white" style="background-color: #1e7b54;">Hacer Cuestionario</a>
+      </div>
+    </div>
+
+    <div class="row text-center mb-5">
+      <div class="col-md-4 mb-4">
+        <div class="p-4 rounded bg-light h-100">
+          <h4>Objetivo</h4>
+          <p>Conocer las normas de tránsito vigentes y sus consecuencias.</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="p-4 rounded bg-light h-100">
+          <h4>🤝 Concienciar</h4>
+          <p>Comprende la importancia de respetar las señales viales.</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="p-4 rounded bg-light h-100">
+          <h4> Evaluar</h4>
+          <p>Pon a prueba tus conocimientos con nuestro cuestionario.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card h-100 text-center p-4">
+          <h4>Reglamento de Tránsito</h4>
+          <p>Consulta las normas vigentes, infracciones y sanciones.</p>
+          <a href="reglamento.html" class="btn text-white mt-auto" style="background-color: #d76f00;">Ir al Reglamento</a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 text-center p-4">
+          <h4>Cuestionario de Seguridad</h4>
+          <p>Responde nuestras preguntas y verifica cuánto sabes.</p>
+          <a href="cuestionario.html" class="btn text-white mt-auto" style="background-color: #1e7b54;">Ir al Cuestionario</a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 text-center p-4">
+          <h4>Tu Cuenta</h4>
+          <p>Regístrate para guardar tus resultados y progreso.</p>
+          <a href="registro.html" class="btn text-white mt-auto" style="background-color: #d76f00;">Crear Cuenta</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="text-center text-white py-4 mt-5" style="background-color: #2c2c2c;">
+    <p class="mb-1"> CECyTO VIAL — Cultura de Seguridad Vial</p>
+    <p class="small mb-0">Villa Victoria, Estado de México | © 2026</p>
+  </footer>
+
+  <script>
+    // Verificar si hay sesión activa
+    const usuario = JSON.parse(localStorage.getItem('usuarioActual'));
+    if (!usuario) {
+      window.location.href = 'index.html';
+    }
+    
+    // Cerrar sesión
+    document.getElementById('btnCerrar').addEventListener('click', function() {
+      localStorage.removeItem('usuarioActual');
+      window.location.href = 'index.html';
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

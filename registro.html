@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crear Cuenta - CECyTO VIAL</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-light">
+
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-5">
+        <div class="card shadow">
+          <div class="card-header text-center text-white" style="background-color: #d76f00;">
+            <h4> Crear una Cuenta</h4>
+          </div>
+          <div class="card-body p-4">
+            <form id="formRegistro">
+              <div class="mb-3">
+                <label class="form-label"><strong>Nombre Completo</strong></label>
+                <input type="text" id="nombre_completo" class="form-control" placeholder="Tu nombre completo" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label"><strong>Correo Electrónico</strong></label>
+                <input type="email" id="correo" class="form-control" placeholder="tu@email.com" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label"><strong>Contraseña</strong></label>
+                <input type="password" id="contrasena" class="form-control" placeholder="Mínimo 6 caracteres" required>
+              </div>
+              <div class="mb-4">
+                <label class="form-label"><strong>Tipo de Cuenta</strong></label>
+                <select id="rol_id" class="form-select" required>
+                  <option value="">Selecciona un rol</option>
+                  <option value="1">👤 Ciudadano</option>
+                  <option value="2">🔧 Administrador</option>
+                </select>
+              </div>
+              <button type="submit" class="btn w-100 text-white" style="background-color: #d76f00;">Crear Cuenta</button>
+            </form>
+            <div class="text-center mt-4">
+              <p>¿Ya tienes cuenta? <a href="index.html" style="color: #1e7b54;">Iniciar Sesión</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    document.getElementById('formRegistro').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const datos = {
+        nombre_completo: document.getElementById('nombre_completo').value,
+        correo: document.getElementById('correo').value,
+        contrasena: document.getElementById('contrasena').value,
+        rol_id: parseInt(document.getElementById('rol_id').value)
+      };
+
+      try {
+        
+
+        const { data, error } = await supabaseClient
+  .from('usuarios')
+  .insert([datos], { count: 'estimated' })
+  .select();
+
+        if (error) throw error;
+        alert('¡Cuenta creada con éxito en Supabase! 🎉 Ahora puedes iniciar sesión.');
+        window.location.href = 'index.html';
+      } catch (err) {
+        alert('❌ Error: ' + err.message);
+        console.error(err);
+      }
+    });
+  </script>
+</body>
+</html>
